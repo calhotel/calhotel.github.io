@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Manchester",
+    "country": "United Kingdom",
+    "summary": "A city-centre stay in the heart of Manchester.",
+    "address": "22 Dickinson Street, Manchester M1 4LX, United Kingdom",
+    "map_url": "https://www.google.com/travel/hotels/entity/ChoIxsnG55zI3q6ZARoNL2cvMTF2cjh5ZjU0YhAB",
+    "hero_image": "",
+    "published": true
+  },
+  {
+    "name": "London",
+    "country": "United Kingdom",
+    "summary": "Discover CAL Hotel in London. Contact the team for verified property details.",
+    "address": "",
+    "map_url": "",
+    "hero_image": "",
+    "published": true
+  },
+  {
+    "name": "Liverpool",
+    "country": "United Kingdom",
+    "summary": "Discover CAL Hotel in Liverpool. Contact the team for verified property details.",
+    "address": "",
+    "map_url": "",
+    "hero_image": "",
+    "published": true
+  },
+  {
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "summary": "Discover CAL Hotel in Dubai. Contact the team for verified property details.",
+    "address": "",
+    "map_url": "",
+    "hero_image": "",
+    "published": true
+  },
+  {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "summary": "Discover CAL Hotel in Jeddah. Contact the team for verified property details.",
+    "address": "",
+    "map_url": "",
+    "hero_image": "",
+    "published": true
+  }
+]
