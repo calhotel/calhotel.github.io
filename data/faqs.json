@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How do I enquire about a stay?",
+    "answer": "Use the booking enquiry form or contact cal.hotel@gmx.co.uk. Your request is not confirmed until the hotel team replies.",
+    "destination": "All destinations",
+    "published": true
+  },
+  {
+    "question": "Can I book for children or a larger group?",
+    "answer": "Yes. Include the number of adults, each child's age and the number of rooms needed. The team will check suitable room arrangements before confirming.",
+    "destination": "All destinations",
+    "published": true
+  },
+  {
+    "question": "When is my booking confirmed?",
+    "answer": "A booking is confirmed only after the hotel team has checked availability and sent confirmation directly.",
+    "destination": "All destinations",
+    "published": true
+  },
+  {
+    "question": "Are facilities the same at every destination?",
+    "answer": "No. Services and facilities can vary by property. Ask the local team to confirm current availability, access hours and any charges.",
+    "destination": "All destinations",
+    "published": true
+  },
+  {
+    "question": "Can I request airport transfers or special arrangements?",
+    "answer": "Include your request in the enquiry. The team will confirm whether it can be arranged and any additional cost.",
+    "destination": "All destinations",
+    "published": true
+  }
+]
