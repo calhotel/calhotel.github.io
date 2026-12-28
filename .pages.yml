@@ -1,0 +1,114 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+content:
+  - name: site-settings
+    label: Site settings
+    type: file
+    path: data/site-settings.json
+    fields:
+      - name: brand_name
+        label: Brand name
+        type: string
+      - name: contact_email
+        label: Contact email
+        type: string
+      - name: contact_phone
+        label: Contact telephone
+        type: string
+      - name: currencies
+        label: Available currencies
+        type: string
+        list: true
+      - name: languages
+        label: Available languages
+        type: string
+        list: true
+  - name: destinations
+    label: Destinations
+    type: file
+    path: data/destinations.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: country, type: string }
+      - { name: summary, type: text }
+      - { name: address, type: text }
+      - { name: map_url, type: string }
+      - { name: hero_image, type: image }
+      - { name: published, type: boolean }
+  - name: rooms
+    label: Rooms & capacities
+    type: file
+    path: data/rooms.json
+    list: true
+    fields:
+      - { name: room_name, type: string, required: true }
+      - { name: destination, type: string }
+      - { name: description, type: text }
+      - { name: max_adults, type: number }
+      - { name: max_children, type: number }
+      - { name: max_guests, type: number }
+      - { name: photo, type: image }
+      - { name: published, type: boolean }
+  - name: offers
+    label: Offers
+    type: file
+    path: data/offers.json
+    list: true
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: destination, type: string }
+      - { name: description, type: text }
+      - { name: terms, type: text }
+      - { name: valid_until, type: date }
+      - { name: image, type: image }
+      - { name: active, type: boolean }
+  - name: faqs
+    label: FAQs
+    type: file
+    path: data/faqs.json
+    list: true
+    fields:
+      - { name: question, type: string, required: true }
+      - { name: answer, type: rich-text, required: true }
+      - { name: destination, type: string }
+      - { name: published, type: boolean }
+  - name: reviews
+    label: Guest reviews
+    type: file
+    path: data/reviews.json
+    list: true
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: source, type: string }
+      - { name: destination, type: string }
+      - { name: date, type: date }
+      - { name: rating, type: number }
+      - { name: excerpt, type: text }
+      - { name: source_url, type: string }
+      - { name: verified, type: boolean }
+      - { name: published, type: boolean }
+  - name: dining
+    label: Dining & menus
+    type: file
+    path: data/dining.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: destination, type: string }
+      - { name: description, type: text }
+      - { name: menu_file, type: file }
+      - { name: image, type: image }
+      - { name: published, type: boolean }
+  - name: facilities
+    label: Facilities by destination
+    type: file
+    path: data/facilities.json
+    list: true
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: destination, type: string }
+      - { name: description, type: text }
+      - { name: available, type: boolean }
+      - { name: image, type: image }
