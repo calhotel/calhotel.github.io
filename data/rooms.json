@@ -1,0 +1,42 @@
+[
+  {
+    "room_name": "Single room",
+    "destination": "All destinations",
+    "description": "Room category shown on the previous CAL Hotel website. Confirm current layout and occupancy with the property.",
+    "max_adults": null,
+    "max_children": null,
+    "max_guests": null,
+    "photo": "",
+    "published": true
+  },
+  {
+    "room_name": "Twin room",
+    "destination": "All destinations",
+    "description": "Twin room category shown on the previous CAL Hotel website. Confirm current layout and occupancy with the property.",
+    "max_adults": null,
+    "max_children": null,
+    "max_guests": null,
+    "photo": "",
+    "published": true
+  },
+  {
+    "room_name": "Presidential suite",
+    "destination": "All destinations",
+    "description": "Suite category shown on the previous CAL Hotel website. Confirm current layout and occupancy with the property.",
+    "max_adults": null,
+    "max_children": null,
+    "max_guests": null,
+    "photo": "",
+    "published": true
+  },
+  {
+    "room_name": "Family room",
+    "destination": "All destinations",
+    "description": "Family room category shown on the previous CAL Hotel website. Configure verified capacity before automatic matching.",
+    "max_adults": null,
+    "max_children": null,
+    "max_guests": null,
+    "photo": "",
+    "published": true
+  }
+]
