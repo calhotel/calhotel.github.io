@@ -1,0 +1,14 @@
+{
+  "brand_name": "CAL Hotel",
+  "contact_email": "cal.hotel@gmx.co.uk",
+  "contact_phone": "+44 7957 617113",
+  "currencies": [
+    "GBP",
+    "AED",
+    "SAR"
+  ],
+  "languages": [
+    "English",
+    "Arabic"
+  ]
+}
