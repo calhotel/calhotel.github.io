@@ -1,0 +1,54 @@
+name: Crop Liverpool uploads
+on:
+  push:
+    paths:
+      - "assets/uploads/crop-trigger.txt"
+permissions:
+  contents: write
+jobs:
+  crop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m pip install pillow
+      - name: Crop original Liverpool PNGs to 4:3
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          names = [
+              "liverpool-standard-room-1.png",
+              "liverpool-bathroom.png",
+              "liverpool-food-hall.png",
+              "liverpool-lobby.png",
+              "liverpool-family-room.png",
+              "liverpool-standard-room-2.png",
+              "liverpool-presidential-suite.png",
+          ]
+          for name in names:
+              path = Path("assets/uploads") / name
+              with Image.open(path) as im:
+                  im = im.convert("RGB")
+                  w, h = im.size
+                  target = 4 / 3
+                  if w / h > target:
+                      nw = round(h * target)
+                      left = (w - nw) // 2
+                      box = (left, 0, left + nw, h)
+                  else:
+                      nh = round(w / target)
+                      top = (h - nh) // 2
+                      box = (0, top, w, top + nh)
+                  cropped = im.crop(box)
+                  cropped.save(path, format="PNG", optimize=True)
+                  print(f"{name}: {w}x{h} -> {cropped.width}x{cropped.height}")
+          PY
+      - name: Commit cropped image files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/uploads/*.png
+          git diff --cached --quiet || (git commit -m "Crop Liverpool source images" && git push)
