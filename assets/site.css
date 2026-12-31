@@ -181,3 +181,16 @@ form{max-width:900px}
 .liverpool-photo-grid img{display:block;width:100%;height:290px;object-fit:cover}
 .liverpool-photo-grid figcaption{padding:15px 16px 18px;font:20px Georgia,serif;color:#28271f}
 @media(max-width:680px){.liverpool-gallery{margin-top:65px;padding-top:45px}.liverpool-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.liverpool-photo-grid img{height:185px}.liverpool-photo-grid figcaption{padding:11px;font-size:16px}}
+
+/* Destination detail navigation and Liverpool page */
+.destination-detail-link{color:inherit}
+.destination-detail-link:hover{color:#8d713e}
+.destination-detail-link span{font:16px var(--sans);color:var(--gold);vertical-align:middle}
+.liverpool-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.liverpool-photo-grid figure{margin:0;background:#f1eee7}
+.liverpool-photo-grid img{display:block;width:100%;height:300px;object-fit:cover}
+.liverpool-photo-grid figcaption{padding:15px 16px 18px;font:20px Georgia,serif;color:#28271f}
+.liverpool-enquiry{margin-top:85px;padding:55px;background:#eae6dc;text-align:center}
+.liverpool-enquiry h2{font-size:clamp(38px,5vw,58px);margin-bottom:16px}
+.liverpool-enquiry p{color:#66645d}
+@media(max-width:680px){.liverpool-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.liverpool-photo-grid img{height:185px}.liverpool-photo-grid figcaption{padding:11px;font-size:16px}.liverpool-enquiry{margin-top:55px;padding:35px 20px}}
