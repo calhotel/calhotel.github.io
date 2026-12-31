@@ -122,9 +122,12 @@ form{max-width:900px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* CAL Hotel identity and booking journey */
-.brand-text{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:108px;color:#d4b875;line-height:1}
-.brand-text>span{font-family:Georgia,"Times New Roman",serif;font-size:38px;font-style:italic;letter-spacing:-.08em}
-.brand-text small{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.42em;margin:7px 0 0 5px;color:#e4d3a9}
+.brand{width:126px;height:94px;justify-content:center;align-items:center}
+.brand-text{display:none!important}
+.brand::after{content:"";display:block;width:100%;height:100%;background:url("/assets/cal-wordmark.svg") center/contain no-repeat}
+.foot .brand{width:112px;height:98px}
+@media(max-width:900px){.brand{width:104px;height:78px}.foot .brand{width:104px;height:90px}}
+@media(max-width:680px){.brand{width:96px;height:72px}.foot .brand{width:96px;height:84px}}
 .navcta{background:#c5a66a;color:#171914!important;border:1px solid #c5a66a;font-weight:700}
 .navcta:hover{background:#e0c58e}
 .booking-page{background:#f6f3ed}
