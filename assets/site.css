@@ -194,3 +194,8 @@ form{max-width:900px}
 .liverpool-enquiry h2{font-size:clamp(38px,5vw,58px);margin-bottom:16px}
 .liverpool-enquiry p{color:#66645d}
 @media(max-width:680px){.liverpool-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.liverpool-photo-grid img{height:185px}.liverpool-photo-grid figcaption{padding:11px;font-size:16px}.liverpool-enquiry{margin-top:55px;padding:35px 20px}}
+
+/* Consistent 4:3 editorial crops for Liverpool property photography */
+.liverpool-photo-grid figure{overflow:hidden}
+.liverpool-photo-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+@media(max-width:680px){.liverpool-photo-grid img{height:auto;aspect-ratio:4/3;object-fit:cover}}
