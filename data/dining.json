@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "name": "The CAL Hotel Dining Menu",
+    "destination": "CAL HOTEL",
+    "description": "Explore our full menu, including Arabic mezze, traditional mains, premium grills, seafood, international favourites, vegetarian dishes, desserts and drinks.",
+    "menu_file": "/dining-menu.html",
+    "published": true
+  }
+]
