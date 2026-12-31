@@ -25,26 +25,32 @@ async function renderCms(){
 renderCms();
 const booking=document.querySelector('#bookingForm');
 if(booking){
- const children=document.querySelector('#children'),ages=document.querySelector('#childAges'),adults=document.querySelector('#adults'),rooms=document.querySelector('#rooms'),advice=document.querySelector('#roomAdvice'),arrival=document.querySelector('#arrival'),departure=document.querySelector('#departure');
- let roomCatalog=[];
- cmsData('/data/rooms.json').then(x=>{roomCatalog=Array.isArray(x)?x.filter(r=>r.published!==false):[];refresh();});
+ const children=document.querySelector('#children'),ages=document.querySelector('#childAges'),adults=document.querySelector('#adults'),rooms=document.querySelector('#rooms'),advice=document.querySelector('#roomAdvice'),arrival=document.querySelector('#arrival'),departure=document.querySelector('#departure'),title=document.querySelector('#suggestedRoomTitle'),hidden=document.querySelector('#suggestedRoom');
  const refresh=()=>{
-  const n=Number(children?.value||0),a=Number(adults?.value||1),r=Number(rooms?.value||1);
+  const a=Math.max(1,Math.min(20,Number(adults.value)||1)),n=Math.max(0,Math.min(20,Number(children.value)||0)),r=Math.max(1,Math.min(10,Number(rooms.value)||1));
+  adults.value=a;children.value=n;rooms.value=r;
   ages.innerHTML='';
-  for(let i=1;i<=n;i++){const wrap=document.createElement('div');wrap.className='field';const label=document.createElement('label');label.textContent='Age of child '+i;const select=document.createElement('select');select.name='child_age_'+i;select.required=true;select.innerHTML='<option value="">Select age</option>'+Array.from({length:18},(_,j)=>'<option value="'+j+'">'+(j===0?'Under 1':j)+'</option>').join('');wrap.append(label,select);ages.append(wrap);}
-  const total=a+n;let message='';
-  if(a===1&&n===0)message='One adult: any available room category can be considered, subject to availability.';
-  else if(a===2&&n===0)message='Two adults: the team will check suitable double, twin or larger room options.';
-  else if(a===3&&n===0)message='Three adults: the team will check room categories with capacity for three or offer multiple rooms.';
-  else if(a===3&&n===2)message='Three adults and two children: a family room or larger accommodation / multiple rooms must be considered. A single room is excluded.';
-  else message='The team will review suitable room categories or multiple-room alternatives for '+total+' guests.';
-  const destination=document.querySelector('#destination')?.value||'';const relevant=roomCatalog.filter(x=>!x.destination||x.destination==='All destinations'||x.destination===destination);const fits=relevant.filter(x=>{if(a===1&&n===0)return true;if(a===3&&n===2&&!/family/i.test(x.room_name||'')&&Number(x.max_guests||0)<5)return false;const adultsOk=Number(x.max_adults||0)>=a;const childrenOk=n===0||Number(x.max_children||0)>=n;const totalOk=Number(x.max_guests||0)>=total;return (adultsOk&&childrenOk)||totalOk;});
-  if(fits.length)message+=' Configured room options: '+fits.map(x=>x.room_name).join(', ')+'.';
-  else message+=' Room capacity has not yet been entered for this destination, so the team must confirm the match.';
-  advice.textContent=message;
+  for(let i=1;i<=n;i++){const field=document.createElement('div');field.className='field';const label=document.createElement('label');label.textContent='Age of child '+i;label.htmlFor='child_age_'+i;const input=document.createElement('input');input.type='number';input.min='0';input.max='17';input.step='1';input.required=true;input.name='child_age_'+i;input.id='child_age_'+i;input.placeholder='Age';field.append(label,input);ages.append(field);}
+  let suggested='Twin room',detail='Based on two adults, a twin room is suggested to provide separate beds. Final suitability and availability are confirmed by the hotel team.';
+  if(a===1&&n===0){suggested='Single room';detail='Based on one adult, a single room is suggested. The property will confirm the exact layout, capacity and availability.';}
+  else if(a===2&&n===0){suggested='Twin room';detail='Based on two adults, a twin room is suggested to provide separate beds. You can request another bed arrangement below.';}
+  else if(a+n<=2&&n>0){suggested='Twin room or family room';detail='A twin room or family room may be suitable depending on the child’s age and the property’s verified occupancy rules.';}
+  else if(a+n<=4){suggested='Family room';detail='A family room is the first suggestion for this party size. The property must confirm its actual guest capacity; more than one room may be needed.';}
+  else{suggested='Multiple rooms / larger suite';detail='For this party size, the team should review multiple rooms or a larger suite. No single-room capacity is assumed.';}
+  if(r>1){detail+=' You have requested '+r+' rooms; the team will check the combination.';}
+  title.textContent=suggested;advice.textContent=detail;hidden.value=suggested;
  };
- children?.addEventListener('change',refresh);adults?.addEventListener('change',refresh);rooms?.addEventListener('change',refresh);document.querySelector('#destination')?.addEventListener('change',refresh);refresh();
- const today=new Date().toISOString().slice(0,10);if(arrival)arrival.min=today;
- arrival?.addEventListener('change',()=>{if(departure){departure.min=arrival.value;if(departure.value&&departure.value<=arrival.value)departure.value='';}});
- booking.addEventListener('submit',e=>{e.preventDefault();if(!booking.reportValidity())return;const data=new FormData(booking);const specials=data.getAll('special');data.delete('special');if(specials.length)data.set('special_requests',specials.join(', '));const subject=encodeURIComponent('CAL Hotel booking enquiry — '+data.get('destination'));const body=encodeURIComponent([...data.entries()].map(([k,v])=>k.replaceAll('_',' ')+': '+v).join('\n')+'\n\nPlease confirm availability and suitable room capacity before accepting this request.');const status=document.querySelector('#formStatus');if(status)status.textContent='Your email app will open with the enquiry prepared. Press Send to submit it. This does not create a reservation or send an automatic confirmation.';location.href='mailto:cal.hotel@gmx.co.uk?subject='+subject+'&body='+body;});
+ [adults,children,rooms].forEach(el=>el.addEventListener('input',refresh));
+ const today=new Date();const todayText=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);arrival.min=todayText;
+ arrival.addEventListener('change',()=>{departure.min=arrival.value;if(departure.value&&departure.value<=arrival.value)departure.value='';});
+ refresh();
+ booking.addEventListener('submit',e=>{
+  e.preventDefault();if(!booking.reportValidity())return;
+  if(departure.value<=arrival.value){departure.setCustomValidity('Check-out must be after check-in.');departure.reportValidity();departure.setCustomValidity('');return;}
+  const data=new FormData(booking),specials=data.getAll('special');data.delete('special');if(specials.length)data.set('room_preferences',specials.join(', '));
+  const subject=encodeURIComponent('CAL Hotel booking enquiry — '+data.get('destination'));
+  const body=encodeURIComponent([...data.entries()].map(([k,v])=>k.replaceAll('_',' ')+': '+v).join('\n')+'\n\nPlease confirm room capacity, availability and rates before accepting this enquiry.');
+  document.querySelector('#formStatus').textContent='Your email app will open with the enquiry prepared. Press Send to submit it. This does not reserve a room.';
+  location.href='mailto:cal.hotel@gmx.co.uk?subject='+subject+'&body='+body;
+ });
 }
