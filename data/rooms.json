@@ -38,5 +38,15 @@
     "max_guests": null,
     "photo": "",
     "published": true
+  },
+  {
+    "room_name": "Royal Suite",
+    "destination": "Dubai",
+    "description": "An exclusive suite category available at CAL Hotel Dubai. Contact the team to confirm layout, features, availability and rates.",
+    "max_adults": null,
+    "max_children": null,
+    "max_guests": null,
+    "photo": "",
+    "published": true
   }
 ]
