@@ -169,3 +169,15 @@ form{max-width:900px}
 .booking-assurance p{font-size:13px;color:#5f5d56;line-height:1.8;margin:0}
 @media(max-width:760px){.booking-hero-grid{grid-template-columns:1fr;gap:25px;padding-top:55px;padding-bottom:35px}.booking-hero h1{font-size:58px;margin:20px 0}.booking-hero-photo{height:245px}.booking-main{padding:60px 0 75px}.booking-heading{text-align:left;margin-bottom:30px}.booking-form{padding:22px 18px}.form-grid,.guest-grid,.child-ages{grid-template-columns:1fr 1fr;gap:6px 12px}.form-section-heading h3{font-size:26px}.request-checks{grid-template-columns:1fr}.booking-assurance .wrap{grid-template-columns:1fr;gap:22px}.booking-assurance .btn{justify-self:start}}
 @media(max-width:420px){.form-grid,.guest-grid,.child-ages{grid-template-columns:1fr}.booking-submit{display:block}.booking-submit p{margin-top:16px}}
+
+/* Liverpool destination property gallery */
+.liverpool-gallery{margin-top:92px;padding-top:65px;border-top:1px solid #d9d3c7}
+.liverpool-gallery .section-topline{margin-bottom:34px}
+.liverpool-gallery .section-topline h2{font:clamp(38px,5vw,58px) Georgia,serif;margin:14px 0}
+.liverpool-gallery .section-topline h2 em{color:#9d804d}
+.liverpool-gallery .section-topline p{max-width:320px;color:#706e65;line-height:1.7}
+.liverpool-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.liverpool-photo-grid figure{margin:0;background:#f1eee7}
+.liverpool-photo-grid img{display:block;width:100%;height:290px;object-fit:cover}
+.liverpool-photo-grid figcaption{padding:15px 16px 18px;font:20px Georgia,serif;color:#28271f}
+@media(max-width:680px){.liverpool-gallery{margin-top:65px;padding-top:45px}.liverpool-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.liverpool-photo-grid img{height:185px}.liverpool-photo-grid figcaption{padding:11px;font-size:16px}}
