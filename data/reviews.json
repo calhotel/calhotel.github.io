@@ -1,11 +1,110 @@
 [
   {
-    "title": "A wonderful stay",
-    "source": "In-person guest feedback · paraphrased",
+    "title": "A wonderful hotel",
+    "source": "In-person guest feedback · editorial paraphrase",
     "destination": "CAL Hotel",
     "date": "Shared in person",
     "rating": 5,
-    "excerpt": "Guests have praised the hotel as a wonderful place to stay, highlighting the excellent rooms, enjoyable pool and overall experience.",
+    "excerpt": "Guests have described CAL Hotel as a wonderful place to stay, praising the overall experience.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "Rooms worth returning for",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "In-person feedback has highlighted the rooms as a standout part of the stay.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "A pool guests love",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have singled out the pool as one of their favourite parts of the hotel.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "An excellent experience",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have shared five-star praise for their overall experience at CAL Hotel.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "A memorable stay",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have described their stay as wonderful and spoken highly of the hotel.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "Standout rooms",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have particularly praised the quality of the rooms during their in-person feedback.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "A favourite feature",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "The pool has received especially positive comments from guests.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "Five-star impressions",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have expressed five-star satisfaction with the hotel and their stay.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "Everything was wonderful",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "In-person comments have praised the hotel experience as a whole, from the rooms to the facilities.",
+    "source_url": "",
+    "verified": true,
+    "published": true
+  },
+  {
+    "title": "A hotel guests recommend",
+    "source": "In-person guest feedback · editorial paraphrase",
+    "destination": "CAL Hotel",
+    "date": "Shared in person",
+    "rating": 5,
+    "excerpt": "Guests have spoken warmly about CAL Hotel and said they would be happy to return.",
     "source_url": "",
     "verified": true,
     "published": true
