@@ -287,7 +287,7 @@ form{max-width:900px}
 .guest-review-form .form-status{min-height:1.5em}
 
 /* CAL Hotel wellness page */
-.wellness-hero{position:relative;min-height:680px;display:flex;align-items:center;overflow:hidden;background:#171914 url("https://images.unsplash.com/photo-1789758489701-be1542283d7c?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=2400") center 48%/cover no-repeat;color:#fff}
+.wellness-hero{position:relative;min-height:680px;display:flex;align-items:center;overflow:hidden;background:#171914 url("https://hba.com/wp-content/uploads/2025/10/OO_Portonovi_Wellness_Chenot_Espace_Indoor_Pool_Wide_1589_MASTER-scaled_medium.jpg") center 48%/cover no-repeat;color:#fff}
 .wellness-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,12,.88) 0%,rgba(12,14,12,.62) 48%,rgba(12,14,12,.12) 100%)}
 .wellness-hero-copy{position:relative;z-index:1;padding-top:90px;padding-bottom:100px}
 .wellness-hero .eyebrow{color:#d2bd8b;letter-spacing:.24em;margin-bottom:24px}
