@@ -275,3 +275,13 @@ form{max-width:900px}
 .brand::after{content:none!important}
 .hero-mark,.hero-logo{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
 .hero-logo{filter:saturate(1.28) contrast(1.10)!important}
+
+/* CAL Hotel guest review form */
+.guest-review-form{max-width:720px;margin-top:28px}
+.guest-review-form .field{margin-bottom:18px}
+.guest-review-form .field label{display:block}
+.guest-review-form .field input,.guest-review-form .field select,.guest-review-form .field textarea{box-sizing:border-box}
+.review-consent{display:flex;align-items:flex-start;gap:12px;margin:20px 0;color:var(--ink,#171914);font-size:13px;line-height:1.6}
+.review-consent input{width:auto;min-width:18px;margin-top:3px}
+.guest-review-form button[disabled]{opacity:.6;cursor:wait}
+.guest-review-form .form-status{min-height:1.5em}
