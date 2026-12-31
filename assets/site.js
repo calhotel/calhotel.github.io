@@ -50,3 +50,34 @@ if(booking){
   if(departure.value<=arrival.value){e.preventDefault();departure.setCustomValidity('Check-out must be after check-in.');departure.reportValidity();departure.setCustomValidity('');}
  });
 }
+
+
+const guestReviewForm=document.querySelector('#guest-review-form');
+if(guestReviewForm){
+ const status=document.querySelector('#guest-review-status');
+ guestReviewForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!guestReviewForm.reportValidity())return;
+  const receipt=window.JotformFormBackendCaptcha?.getReceipt?.();
+  if(!receipt){status.textContent='Please complete the security check before submitting.';return;}
+  const fd=new FormData(guestReviewForm);
+  const data={
+   guest_name:String(fd.get('guest_name')||''),
+   guest_email:String(fd.get('guest_email')||''),
+   destination:String(fd.get('destination')||''),
+   rating:String(fd.get('rating')||''),
+   review:String(fd.get('review')||''),
+   publication_consent:fd.get('publication_consent')?['I agree']:[]
+  };
+  const button=guestReviewForm.querySelector('button[type="submit"]');
+  button.disabled=true;status.textContent='Submitting your review…';
+  try{
+   const response=await fetch('https://api.jotform.com/form-backend/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({submission_key:'fb2_primary.eyJ2ZXJzaW9uIjoxLCJmb3JtX2lkIjoiMjYzNjQ0NzM4NzkxMDY3IiwidXNlcm5hbWUiOiJjYWxob3RlbCIsIndlYnNpdGVfaWQiOiJjYWxob3RlbF9ndWVzdF9yZXZpZXdzIiwiZmllbGRzIjpbeyJuYW1lIjoiZ3Vlc3RfbmFtZSIsImxhYmVsIjoiWW91ciBuYW1lIChvcHRpb25hbCkiLCJxaWQiOiIyIiwidHlwZSI6InRleHQiLCJyZXF1aXJlZCI6ZmFsc2V9LHsibmFtZSI6Imd1ZXN0X2VtYWlsIiwibGFiZWwiOiJFbWFpbCBhZGRyZXNzIChmb3IgdmVyaWZpY2F0aW9uOyBub3QgcHVibGlzaGVkKSIsInFpZCI6IjMiLCJ0eXBlIjoiZW1haWwiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoiZGVzdGluYXRpb24iLCJsYWJlbCI6IldoaWNoIENBTCBIb3RlbCBsb2NhdGlvbiBkaWQgeW91IHZpc2l0PyIsInFpZCI6IjQiLCJ0eXBlIjoic2VsZWN0IiwicmVxdWlyZWQiOnRydWUsIm9wdGlvbnMiOlsiTWFuY2hlc3RlciIsIkxvbmRvbiIsIkxpdmVycG9vbCIsIkR1YmFpIiwiSmVkZGFoIl19LHsibmFtZSI6InJhdGluZyIsImxhYmVsIjoiWW91ciByYXRpbmciLCJxaWQiOiI1IiwidHlwZSI6InNlbGVjdCIsInJlcXVpcmVkIjp0cnVlLCJvcHRpb25zIjpbIjUgc3RhcnMiLCI0IHN0YXJzIiwiMyBzdGFycyIsIjIgc3RhcnMiLCIxIHN0YXIiXX0seyJuYW1lIjoicmV2aWV3IiwibGFiZWwiOiJZb3VyIHJldmlldyIsInFpZCI6IjYiLCJ0eXBlIjoidGV4dGFyZWEiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoicHVibGljYXRpb25fY29uc2VudCIsImxhYmVsIjoiSSBhZ3JlZSB0aGF0IENBTCBIb3RlbCBtYXkgcHVibGlzaCBteSByZXZpZXcgb24gaXRzIHdlYnNpdGUgYWZ0ZXIgbW9kZXJhdGlvbi4iLCJxaWQiOiI3IiwidHlwZSI6Im11bHRpcGxlX2Nob2ljZSIsInJlcXVpcmVkIjp0cnVlLCJvcHRpb25zIjpbIkkgYWdyZWUiXX1dLCJjYXB0Y2hhIjp0cnVlfQ.d171261c8cd3bc47ec248d2df86e56355acad66300f99baa61016630b8c42df0',captcha_receipt:receipt,data})});
+   const result=await response.json();
+   if(response.status===200&&result?.content?.success===true){
+    guestReviewForm.reset();status.textContent='Thank you. Your review has been received and will be checked by our team before it is considered for publication.';
+   }else{status.textContent='We could not submit your review. Please try again after completing the security check.';}
+  }catch(error){status.textContent='There was a connection problem. Please try again.';}
+  finally{button.disabled=false;}
+ });
+}
