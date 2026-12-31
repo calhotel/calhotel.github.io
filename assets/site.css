@@ -234,3 +234,7 @@ form{max-width:900px}
 .hero-copy h1{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .brand{mix-blend-mode:multiply;filter:brightness(1.65) saturate(1.15)}
 @media(max-width:680px){.hero-brand-card{display:none}}
+
+
+/* Use the gold-only CAL Hotel mark with a genuinely transparent background. */
+.brand{background-image:url("/assets/uploads/cal-hotel-logo-transparent.svg");mix-blend-mode:normal;filter:none}
