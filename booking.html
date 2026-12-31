@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#171914">
 <meta name="description" content="Book your CAL Hotel stay. Choose a destination, dates and guests to receive a tailored room recommendation.">
 <title>Book your stay | CAL Hotel</title>
-<link rel="stylesheet" href="/assets/site.css?v=20261231-11">
+<link rel="stylesheet" href="/assets/site.css?v=20261231-12">
 </head>
 <body class="booking-page">
 <header class="top"><div class="wrap nav">
@@ -23,8 +23,8 @@
 <section class="booking-hero"><div class="wrap booking-hero-grid"><div><div class="eyebrow">CAL HOTEL · RESERVATIONS</div><h1>Your stay<br>starts <em>here.</em></h1><p>Choose where you want to stay, tell us who is travelling and we’ll suggest a suitable room arrangement for the team to check.</p></div><div class="booking-hero-photo" role="img" aria-label="CAL Hotel lounge interior"></div></div></section>
 <section class="booking-main"><div class="wrap booking-shell">
 <div class="booking-heading"><div class="eyebrow">BOOK YOUR STAY</div><h2>Plan your visit</h2><p>Complete the details below. The CAL Hotel team will confirm availability, rates and the final room arrangement.</p></div>
-<form id="bookingForm" class="booking-form" action="https://formsubmit.co/cal.hotel@gmx.co.uk" method="POST">
-<input type="hidden" name="_subject" value="New CAL Hotel booking enquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://calhotel.github.io/thanks.html"><input type="hidden" name="_autoresponse" value="Thank you for contacting CAL Hotel. We have received your booking enquiry and our team will review the details and respond as soon as possible. This is an acknowledgement only, not a confirmed reservation."><input type="text" name="_honey" value="" style="display:none">
+<form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="6d69caa7-f38b-4675-af92-3d0615819148"><input type="hidden" name="subject" value="New CAL Hotel booking enquiry"><input type="hidden" name="from_name" value="CAL Hotel Website"><input type="hidden" name="redirect" value="https://calhotel.github.io/thanks.html"><input type="checkbox" name="botcheck" style="display:none">
 <section class="form-section"><div class="form-section-heading"><span>01</span><div><h3>Destination and dates</h3><p>Where and when would you like to stay?</p></div></div>
 <div class="form-grid"><div class="field"><label for="destination">Destination</label><select name="destination" id="destination" required><option value="">Select destination</option><option>Manchester</option><option>London</option><option>Liverpool</option><option>Dubai</option><option>Jeddah</option></select></div>
 <div class="field"><label for="currency">Preferred currency</label><select id="currency" name="preferred_currency"><option>GBP</option><option>AED</option><option>SAR</option></select></div>
@@ -44,10 +44,10 @@
 <section class="form-section"><div class="form-section-heading"><span>04</span><div><h3>Room preferences</h3><p>Tell us what would make your stay more comfortable.</p></div></div>
 <div class="request-checks"><label><input type="checkbox" name="special" value="Twin beds / separate beds requested"> Twin beds or separate beds</label><label><input type="checkbox" name="special" value="Connecting rooms"> Connecting rooms</label><label><input type="checkbox" name="special" value="Extra bed"> Extra bed</label><label><input type="checkbox" name="special" value="Airport transfer"> Airport transfer</label><label><input type="checkbox" name="special" value="Celebration request"> Celebration request</label></div>
 <div class="field"><label for="requests">Additional requests</label><textarea id="requests" name="requests" rows="4" placeholder="Share any preferences, accessibility requirements or other details."></textarea></div></section>
-<div class="booking-submit"><button class="btn primary" type="submit">Send booking enquiry</button><p id="formStatus">Your enquiry will be sent to the CAL Hotel team. You will receive an automatic acknowledgement; this does not confirm or reserve a room.</p></div>
+<div class="booking-submit"><button class="btn primary" type="submit">Send booking enquiry</button><p id="formStatus">Your enquiry will be sent to the CAL Hotel team. The hotel team will review your enquiry and contact you. This does not confirm or reserve a room.</p></div>
 </form></div></section>
 <section class="booking-assurance"><div class="wrap"><div><span class="eyebrow">PERSONALISED SERVICE</span><h2>Every stay begins<br>with the right details.</h2></div><p>Explore our destinations and room categories, then send an enquiry. Our team will check the room arrangement, availability and rates with the chosen property.</p><a class="btn dark-btn" href="/stay.html">Explore rooms and suites</a></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="footer-main"><div><a class="brand" href="/index.html"><span class="brand-text"><span>CAL</span><small>HOTEL</small></span></a><p class="footer-note">Considered stays across selected destinations.</p></div><div class="footer-col"><h3>Explore</h3><a href="/index.html">Home</a><a href="/stay.html">Rooms & suites</a><a href="/dining.html">Dining</a></div><div class="footer-col"><h3>Discover</h3><a href="/experiences.html">Experiences</a><a href="/concierge.html">Concierge</a><a href="/faq.html">FAQs</a></div><div class="footer-col"><h3>Reservations</h3><a href="/booking.html">Book now</a><a href="/contact.html">Email CAL Hotel</a></div></div><div class="copyright"><span>© CAL HOTEL</span><span>Reservations and enquiries</span></div></div></footer>
-<script src="/assets/site.js?v=20261231-11"></script>
+<script src="/assets/site.js?v=20261231-12"></script>
 </body></html>
