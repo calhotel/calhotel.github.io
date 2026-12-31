@@ -47,12 +47,6 @@ if(booking){
  arrival.addEventListener('change',()=>{departure.min=arrival.value;if(departure.value&&departure.value<=arrival.value)departure.value='';});
  refresh();
  booking.addEventListener('submit',e=>{
-  e.preventDefault();if(!booking.reportValidity())return;
-  if(departure.value<=arrival.value){departure.setCustomValidity('Check-out must be after check-in.');departure.reportValidity();departure.setCustomValidity('');return;}
-  const data=new FormData(booking),specials=data.getAll('special');data.delete('special');if(specials.length)data.set('room_preferences',specials.join(', '));
-  const subject=encodeURIComponent('CAL Hotel booking enquiry — '+data.get('destination'));
-  const body=encodeURIComponent([...data.entries()].map(([k,v])=>k.replaceAll('_',' ')+': '+v).join('\n')+'\n\nPlease confirm room capacity, availability and rates before accepting this enquiry.');
-  document.querySelector('#formStatus').textContent='Your email app will open with the enquiry prepared. Press Send to submit it. This does not reserve a room.';
-  location.href='mailto:cal.hotel@gmx.co.uk?subject='+subject+'&body='+body;
+  if(departure.value<=arrival.value){e.preventDefault();departure.setCustomValidity('Check-out must be after check-in.');departure.reportValidity();departure.setCustomValidity('');}
  });
 }
