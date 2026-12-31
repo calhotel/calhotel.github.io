@@ -23,8 +23,7 @@
 <section class="booking-hero"><div class="wrap booking-hero-grid"><div><div class="eyebrow">CAL HOTEL · RESERVATIONS</div><h1>Your stay<br>starts <em>here.</em></h1><p>Choose where you want to stay, tell us who is travelling and we’ll suggest a suitable room arrangement for the team to check.</p></div><div class="booking-hero-photo" role="img" aria-label="CAL Hotel lounge interior"></div></div></section>
 <section class="booking-main"><div class="wrap booking-shell">
 <div class="booking-heading"><div class="eyebrow">BOOK YOUR STAY</div><h2>Plan your visit</h2><p>Complete the details below. The CAL Hotel team will confirm availability, rates and the final room arrangement.</p></div>
-<form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="6d69caa7-f38b-4675-af92-3d0615819148"><input type="hidden" name="subject" value="New CAL Hotel booking enquiry"><input type="hidden" name="from_name" value="CAL Hotel Website"><input type="hidden" name="redirect" value="https://calhotel.github.io/thanks.html"><input type="checkbox" name="botcheck" style="display:none">
+<form id="bookingForm" class="booking-form" action="https://api.jotform.com/form-backend/submit" method="POST">
 <section class="form-section"><div class="form-section-heading"><span>01</span><div><h3>Destination and dates</h3><p>Where and when would you like to stay?</p></div></div>
 <div class="form-grid"><div class="field"><label for="destination">Destination</label><select name="destination" id="destination" required><option value="">Select destination</option><option>Manchester</option><option>London</option><option>Liverpool</option><option>Dubai</option><option>Jeddah</option></select></div>
 <div class="field"><label for="currency">Preferred currency</label><select id="currency" name="preferred_currency"><option>GBP</option><option>AED</option><option>SAR</option></select></div>
@@ -44,10 +43,55 @@
 <section class="form-section"><div class="form-section-heading"><span>04</span><div><h3>Room preferences</h3><p>Tell us what would make your stay more comfortable.</p></div></div>
 <div class="request-checks"><label><input type="checkbox" name="special" value="Twin beds / separate beds requested"> Twin beds or separate beds</label><label><input type="checkbox" name="special" value="Connecting rooms"> Connecting rooms</label><label><input type="checkbox" name="special" value="Extra bed"> Extra bed</label><label><input type="checkbox" name="special" value="Airport transfer"> Airport transfer</label><label><input type="checkbox" name="special" value="Celebration request"> Celebration request</label></div>
 <div class="field"><label for="requests">Additional requests</label><textarea id="requests" name="requests" rows="4" placeholder="Share any preferences, accessibility requirements or other details."></textarea></div></section>
-<div class="booking-submit"><button class="btn primary" type="submit">Send booking enquiry</button><p id="formStatus">Your enquiry will be sent to the CAL Hotel team. The hotel team will review your enquiry and contact you. This does not confirm or reserve a room.</p></div>
+<div class="booking-submit"><button class="btn primary" type="submit">Send booking enquiry</button><p id="formStatus" role="status" aria-live="polite">Your enquiry will be sent to the CAL Hotel team. The hotel team will review your enquiry and contact you. This does not confirm or reserve a room.</p></div>
 </form></div></section>
 <section class="booking-assurance"><div class="wrap"><div><span class="eyebrow">PERSONALISED SERVICE</span><h2>Every stay begins<br>with the right details.</h2></div><p>Explore our destinations and room categories, then send an enquiry. Our team will check the room arrangement, availability and rates with the chosen property.</p><a class="btn dark-btn" href="/stay.html">Explore rooms and suites</a></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="footer-main"><div><a class="brand" href="/index.html"><span class="brand-text"><span>CAL</span><small>HOTEL</small></span></a><p class="footer-note">Considered stays across selected destinations.</p></div><div class="footer-col"><h3>Explore</h3><a href="/index.html">Home</a><a href="/stay.html">Rooms & suites</a><a href="/dining.html">Dining</a></div><div class="footer-col"><h3>Discover</h3><a href="/experiences.html">Experiences</a><a href="/concierge.html">Concierge</a><a href="/faq.html">FAQs</a></div><div class="footer-col"><h3>Reservations</h3><a href="/booking.html">Book now</a><a href="/contact.html">Email CAL Hotel</a></div></div><div class="copyright"><span>© CAL HOTEL</span><span>Reservations and enquiries</span></div></div></footer>
 <script src="/assets/site.js?v=20261231-12"></script>
-</body></html>
+<script>
+(function(){
+ const form=document.getElementById('bookingForm');
+ if(!form)return;
+ const status=document.getElementById('formStatus');
+ const button=form.querySelector('button[type="submit"]');
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  button.disabled=true;
+  status.textContent='Sending your booking enquiry…';
+  try{
+   const values=new FormData(form);
+   const childAges=Array.from(form.querySelectorAll('input[name^="child_age_"]'))
+    .map(input=>'Age of child '+input.name.replace('child_age_','')+': '+input.value)
+    .join('; ');
+   const data={
+    destination:values.get('destination'),
+    preferred_currency:values.get('preferred_currency')||'',
+    arrival:values.get('arrival'),
+    departure:values.get('departure'),
+    adults:Number(values.get('adults')),
+    children:Number(values.get('children')),
+    child_ages:childAges,
+    rooms:Number(values.get('rooms')),
+    suggested_room:values.get('suggested_room')||'',
+    name:values.get('name'),
+    email:values.get('email'),
+    phone:values.get('phone')||'',
+    special:values.getAll('special'),
+    requests:values.get('requests')||''
+   };
+   const response=await fetch('https://api.jotform.com/form-backend/submit',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({submission_key:'fb2_primary.eyJ2ZXJzaW9uIjoxLCJmb3JtX2lkIjoiMjYzNjQ0ODI4NjA4MDY0IiwidXNlcm5hbWUiOiJjYWxob3RlbCIsIndlYnNpdGVfaWQiOiJjYWxob3RlbF9ib29raW5nIiwiZmllbGRzIjpbeyJuYW1lIjoiZGVzdGluYXRpb24iLCJsYWJlbCI6IkRlc3RpbmF0aW9uIiwicWlkIjoiMiIsInR5cGUiOiJzZWxlY3QiLCJyZXF1aXJlZCI6dHJ1ZSwib3B0aW9ucyI6WyJNYW5jaGVzdGVyIiwiTG9uZG9uIiwiTGl2ZXJwb29sIiwiRHViYWkiLCJKZWRkYWgiXX0seyJuYW1lIjoicHJlZmVycmVkX2N1cnJlbmN5IiwibGFiZWwiOiJQcmVmZXJyZWQgY3VycmVuY3kiLCJxaWQiOiIzIiwidHlwZSI6InNlbGVjdCIsInJlcXVpcmVkIjpmYWxzZSwib3B0aW9ucyI6WyJHQlAiLCJBRUQiLCJTQVIiXX0seyJuYW1lIjoiYXJyaXZhbCIsImxhYmVsIjoiQ2hlY2staW4iLCJxaWQiOiI0IiwidHlwZSI6ImRhdGUiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoiZGVwYXJ0dXJlIiwibGFiZWwiOiJDaGVjay1vdXQiLCJxaWQiOiI1IiwidHlwZSI6ImRhdGUiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoiYWR1bHRzIiwibGFiZWwiOiJBZHVsdHMiLCJxaWQiOiI2IiwidHlwZSI6Im51bWJlciIsInJlcXVpcmVkIjp0cnVlfSx7Im5hbWUiOiJjaGlsZHJlbiIsImxhYmVsIjoiQ2hpbGRyZW4iLCJxaWQiOiI3IiwidHlwZSI6Im51bWJlciIsInJlcXVpcmVkIjp0cnVlfSx7Im5hbWUiOiJjaGlsZF9hZ2VzIiwibGFiZWwiOiJDaGlsZHJlbidzIGFnZXMiLCJxaWQiOiIxNiIsInR5cGUiOiJ0ZXh0YXJlYSIsInJlcXVpcmVkIjpmYWxzZX0seyJuYW1lIjoicm9vbXMiLCJsYWJlbCI6IlJvb21zIHJlcXVlc3RlZCIsInFpZCI6IjgiLCJ0eXBlIjoibnVtYmVyIiwicmVxdWlyZWQiOnRydWV9LHsibmFtZSI6InN1Z2dlc3RlZF9yb29tIiwibGFiZWwiOiJBdXRvbWF0aWMgcm9vbSBzdWdnZXN0aW9uIiwicWlkIjoiOSIsInR5cGUiOiJ0ZXh0IiwicmVxdWlyZWQiOmZhbHNlfSx7Im5hbWUiOiJuYW1lIiwibGFiZWwiOiJGdWxsIG5hbWUiLCJxaWQiOiIxMCIsInR5cGUiOiJ0ZXh0IiwicmVxdWlyZWQiOnRydWV9LHsibmFtZSI6ImVtYWlsIiwibGFiZWwiOiJFbWFpbCBhZGRyZXNzIiwicWlkIjoiMTEiLCJ0eXBlIjoiZW1haWwiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoicGhvbmUiLCJsYWJlbCI6IlRlbGVwaG9uZSIsInFpZCI6IjEyIiwidHlwZSI6InBob25lIiwicmVxdWlyZWQiOmZhbHNlfSx7Im5hbWUiOiJzcGVjaWFsIiwibGFiZWwiOiJSb29tIHByZWZlcmVuY2VzIiwicWlkIjoiMTMiLCJ0eXBlIjoibXVsdGlwbGVfY2hvaWNlIiwicmVxdWlyZWQiOmZhbHNlLCJvcHRpb25zIjpbIlR3aW4gYmVkcyBcLyBzZXBhcmF0ZSBiZWRzIHJlcXVlc3RlZCIsIkNvbm5lY3Rpbmcgcm9vbXMiLCJFeHRyYSBiZWQiLCJBaXJwb3J0IHRyYW5zZmVyIiwiQ2VsZWJyYXRpb24gcmVxdWVzdCJdfSx7Im5hbWUiOiJyZXF1ZXN0cyIsImxhYmVsIjoiQWRkaXRpb25hbCByZXF1ZXN0cyIsInFpZCI6IjE0IiwidHlwZSI6InRleHRhcmVhIiwicmVxdWlyZWQiOmZhbHNlfV19.5ee2e5f0367822e3f445f022604b44ba01e6ae3a62c42e73d3d4b4df1436d8f8',data})
+   });
+   const result=await response.json();
+   if(response.ok&&result.responseCode===200&&result.content&&result.content.success===true){
+    status.textContent='Thank you. Your booking enquiry has been received. Our team will check availability and contact you shortly.';
+   }else throw new Error('Submission was not accepted');
+  }catch(error){
+   status.textContent='Sorry, we could not send your enquiry just now. Please try again or email cal.hotel@gmx.co.uk.';
+  }finally{button.disabled=false;}
+ });
+})();
+</script></body></html>
