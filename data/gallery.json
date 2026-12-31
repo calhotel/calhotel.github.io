@@ -1,12 +1,6 @@
 [
   {
     "destination": "Liverpool",
-    "title": "Liverpool · Standard room",
-    "photo": "/assets/uploads/liverpool-standard-room-1.png",
-    "published": true
-  },
-  {
-    "destination": "Liverpool",
     "title": "Liverpool · Bathroom",
     "photo": "/assets/uploads/liverpool-bathroom.png",
     "published": true
